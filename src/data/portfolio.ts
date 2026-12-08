@@ -51,14 +51,14 @@ export const experience = [
     company: "FPT Telecom - FLI",
     period: "October 2026 — Present",
     role: "Full-Stack QA Engineer",
-    summary: "Fullstack test automation, shared DevSecOps CI/CD platform engineering (QA CI Kit), secret-scanning guardrails, and cross-system quality verification across gateway, AI chatbot, web, and mobile platforms.",
+    summary: "Full-stack test automation, shared DevSecOps CI/CD engineering (QA CI Kit), and cross-system verification across service gateways, AI chatbots, web, and mobile.",
     contributions: [
-      "Engineered API automation, mock server integrations, and Playwright TypeScript UI suites for the G-Connect service gateway (OAuth2, credentials, peer routing, inbound/outbound flows, RBAC matrices, audit logs, MongoDB verification, and 1-to-1 cross-screen relational mapping).",
-      "Built unified API, Web UI, and multi-domain RAG evaluation suites for the AI Chatbot platform covering SSO/RBAC scopes, SSE streaming, source citations, knowledge-base approval toggles, multi-turn context retention, and out-of-scope safety checks.",
-      "Architected a multi-portal API and hybrid cross-system workflow suite with bounded eventual-consistency polling, structured business-step traces, and deterministic LIFO resource cleanup.",
-      "Built and open-sourced QA CI Kit (qa-ci-kit) as a zero-dependency Single Source of Truth across repositories: unifying Gitleaks secret scanning, Allure 3 single-file reporting (auto-detected DEV/QC environment badges, 5-category failure classification, atomic Report Hub with history trends), and per-portal Telegram notifications with @known-bug separation.",
-      "Implemented a 2-layer DevSecOps secret-protection architecture: optional local pre-commit checks paired with a mandatory, version-inherited Gitleaks MR diff-scanning CI gate (--redact, .gitleaks.toml baseline) and static AST/source-hygiene guards.",
-      "Optimized GitLab CI/CD and Mac Mini runner delivery: path-scoped dynamic child pipelines (fast @smoke gates on push, nightly full regressions, hash-based npm ci caching, parallel secret-scan/discover, auto-cancel redundant pipelines, self-healing report server watchdog) and semantic-versioned NPM & Maven Package Registry publishing."
+      "Engineered API automation, mock integrations, and Playwright TypeScript UI suites for the G-Connect gateway (OAuth2, peer routing, inbound/outbound flows, RBAC matrices, audit logs, MongoDB checks, and cross-screen data mapping).",
+      "Built unified API, Web UI, and multi-domain RAG evaluation suites for the AI Chatbot platform covering SSO/RBAC scopes, SSE streaming, citations, approval workflows, and out-of-scope safety checks.",
+      "Designed multi-portal API and hybrid cross-system workflows with bounded eventual-consistency polling, business-step traces, and deterministic LIFO cleanup.",
+      "Built and open-sourced QA CI Kit (qa-ci-kit) as a shared, zero-dependency CI toolkit: Gitleaks secret scanning, Allure 3 single-file reporting (auto environment badges, 5-category failure classification, static Report Hub with history trends), and per-portal Telegram alerts with @known-bug separation.",
+      "Implemented 2-layer DevSecOps secret protection: local pre-commit checks, mandatory Gitleaks MR diff-scanning CI gates (--redact), and static source-hygiene guards.",
+      "Optimized GitLab CI/CD on dedicated CI servers: path-scoped dynamic child pipelines (fast @smoke on push, nightly full regression), lockfile-hash caching, parallel security/discovery stages, auto-cancel, and versioned NPM & Maven registry publishing."
     ],
     tags: ["G-Connect & RAG QA", "QA CI Kit & Allure 3", "Gitleaks Security Gate", "Dynamic Monorepo CI/CD"],
     current: true,
@@ -116,7 +116,7 @@ export const projects = [
   {
     title: "QA CI Kit",
     category: "DevSecOps & CI/CD",
-    description: "Zero-dependency shared CI/CD toolkit unifying Gitleaks secret scanning, Allure 3 single-file report publishing (auto-generated environment badges, 5-category failure taxonomy, atomic Report Hub), and per-portal Telegram notifications across GitLab CI and GitHub Actions.",
+    description: "Zero-dependency shared CI/CD toolkit unifying Gitleaks secret scanning, Allure 3 reporting (auto environment badges, failure categorization, static Report Hub), and per-portal Telegram alerts for GitLab CI and GitHub Actions.",
     tags: ["Python · Bash", "Allure 3", "Gitleaks", "GitLab CI / GitHub Actions", "Telegram Bot"],
     tone: "security",
     href: "https://github.com/vocongthanh247/qa-ci-kit",
