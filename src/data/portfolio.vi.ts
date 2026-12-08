@@ -14,7 +14,7 @@ export const profile = {
 } as const;
 
 export const proofPoints = [
-  { value: "03", label: "Repository công khai tiêu biểu" },
+  { value: "04", label: "Repository công khai tiêu biểu" },
   { value: "04", label: "Stack cốt lõi: API, Web, Mobilewright & Appium" },
   { value: "01", label: "Chứng chỉ kiểm thử xâm nhập HTB" },
 ] as const;
@@ -51,16 +51,16 @@ export const experience = [
     company: "FPT Telecom - FLI",
     period: "Tháng 10/2026 — Hiện tại",
     role: "Kỹ sư Full-Stack QA",
-    summary: "Tự động hóa kiểm thử fullstack, xây dựng nền tảng điều phối QA tích hợp AI (MCP), cổng bảo mật chống rò rỉ secret trên CI/CD và kiểm chứng liên thông trên gateway, AI chatbot, web và mobile.",
+    summary: "Tự động hóa kiểm thử fullstack, xây dựng hạ tầng CI/CD dùng chung chuẩn DevSecOps (QA CI Kit), cổng bảo mật chống rò rỉ secret và kiểm chứng liên thông trên gateway, AI chatbot, web và mobile.",
     contributions: [
       "Xây dựng hệ thống kiểm thử API, mock server tích hợp và bộ Playwright TypeScript UI cho cổng kết nối G-Connect (OAuth2, credential, peer/route, luồng inbound/outbound, ma trận RBAC, audit log, đối chiếu MongoDB và ánh xạ dữ liệu liên màn hình 1-1).",
       "Phát triển bộ kiểm thử hợp nhất API, Web UI và đánh giá chất lượng RAG đa lĩnh vực cho nền tảng AI Chatbot: xác thực SSO/RBAC theo phạm vi, SSE streaming, trích dẫn nguồn, cấu hình duyệt kho tri thức, giữ ngữ cảnh đa lượt và xử lý an toàn câu hỏi ngoài phạm vi.",
-      "Thiết kế kiến trúc kiểm thử API đa phân hệ và luồng lai liên hệ thống bao phủ 7 portal nghiệp vụ, tích hợp cơ chế chờ nhất quán hữu hạn (bounded polling), ghi vết bước nghiệp vụ và dọn dẹp tài nguyên LIFO tự động.",
-      "Xây dựng MCP Server và Bug Triage Hub lưu vết bền vững kết nối Plane với báo cáo JUnit/Playwright, tự động gom cụm lỗi đã redact, ghi nhớ lỗi đã log và chuẩn hóa bộ kỹ năng sinh kiểm thử 6 chiều.",
+      "Thiết kế kiến trúc kiểm thử API đa phân hệ và luồng lai liên hệ thống, tích hợp cơ chế chờ nhất quán hữu hạn (bounded polling), ghi vết bước nghiệp vụ và dọn dẹp tài nguyên LIFO tự động.",
+      "Xây dựng và mở mã nguồn QA CI Kit (qa-ci-kit) làm Single Source of Truth dùng chung cho mọi repo: chuẩn hóa cổng quét Gitleaks, xuất báo cáo Allure 3 single-file (tự gắn nhãn môi trường DEV/QC, tự phân loại 5 nhóm lỗi, tự dựng Report Hub tĩnh với lịch sử history.jsonl) và gửi cảnh báo Telegram đúng topic từng portal có tách @known-bug.",
       "Triển khai kiến trúc bảo vệ secret 2 lớp chuẩn DevSecOps: kiểm tra sớm tùy chọn tại pre-commit kết hợp cổng chặn Gitleaks quét diff bắt buộc trên PR/CI (--redact, .gitleaks.toml baseline) và bộ kiểm tra tĩnh chống file tạm, chống hardcode cấu hình.",
-      "Tự động hóa phát hành thư viện theo Semantic Versioning lên GitLab NPM & Maven Package Registry qua Git tag, sinh dynamic child pipeline chỉ thực thi đúng thư mục portal/module thay đổi và đồng bộ cảnh báo Telegram."
+      "Tối ưu hóa tốc độ GitLab CI/CD và runner Mac Mini: dynamic child pipeline theo đúng phân hệ thay đổi (chạy nhanh @smoke khi push, full regression hằng đêm, cache node_modules theo hash package-lock, chạy song song secret-scan/discover, auto-cancel pipeline cũ, watchdog tự hồi phục server report) và phát hành NPM/Maven Package Registry theo Semantic Versioning."
     ],
-    tags: ["G-Connect & Đánh giá RAG", "MCP & Bug Triage Hub", "Gitleaks Security Gate", "Dynamic Monorepo CI/CD"],
+    tags: ["G-Connect & Đánh giá RAG", "QA CI Kit & Allure 3", "Gitleaks Security Gate", "Dynamic Monorepo CI/CD"],
     current: true,
   },
   {
@@ -112,6 +112,14 @@ export const projects = [
     tags: ["Java 17", "Appium 3", "Android / iOS", "TestNG / Cucumber", "Device Matrix"],
     tone: "quality",
     href: "https://github.com/vocongthanh247/appium-framework",
+  },
+  {
+    title: "QA CI Kit",
+    category: "DevSecOps & CI/CD",
+    description: "Bộ công cụ CI/CD dùng chung không phụ thuộc thư viện ngoài: gom chuẩn Gitleaks secret scanning, xuất báo cáo Allure 3 single-file (tự nhận diện môi trường, phân loại 5 nhóm lỗi, dựng Report Hub tĩnh) và thông báo Telegram theo từng portal cho GitLab CI & GitHub Actions.",
+    tags: ["Python · Bash", "Allure 3", "Gitleaks", "GitLab CI / GitHub Actions", "Telegram Bot"],
+    tone: "security",
+    href: "https://github.com/vocongthanh247/qa-ci-kit",
   },
 ] as const;
 

@@ -14,7 +14,7 @@ export const profile = {
 } as const;
 
 export const proofPoints = [
-  { value: "03", label: "Featured public repositories" },
+  { value: "04", label: "Featured public repositories" },
   { value: "04", label: "Core stacks: API, Web, Mobilewright & Appium" },
   { value: "01", label: "HTB penetration testing certification" },
 ] as const;
@@ -51,16 +51,16 @@ export const experience = [
     company: "FPT Telecom - FLI",
     period: "October 2026 — Present",
     role: "Full-Stack QA Engineer",
-    summary: "Fullstack test automation, AI-assisted QA platform engineering, DevSecOps secret-scanning guardrails, and cross-system quality verification across gateway, AI chatbot, web, and mobile platforms.",
+    summary: "Fullstack test automation, shared DevSecOps CI/CD platform engineering (QA CI Kit), secret-scanning guardrails, and cross-system quality verification across gateway, AI chatbot, web, and mobile platforms.",
     contributions: [
       "Engineered API automation, mock server integrations, and Playwright TypeScript UI suites for the G-Connect service gateway (OAuth2, credentials, peer routing, inbound/outbound flows, RBAC matrices, audit logs, MongoDB verification, and 1-to-1 cross-screen relational mapping).",
       "Built unified API, Web UI, and multi-domain RAG evaluation suites for the AI Chatbot platform covering SSO/RBAC scopes, SSE streaming, source citations, knowledge-base approval toggles, multi-turn context retention, and out-of-scope safety checks.",
-      "Architected a multi-portal API and hybrid cross-system workflow suite spanning 7 portals with bounded eventual-consistency polling, structured business-step traces, and deterministic LIFO resource cleanup.",
-      "Built a Model Context Protocol (MCP) server and persistent Bug Triage Hub bridging Plane work items with JUnit and Playwright reports, redacted failure clustering, logged-bug memory, and 6-dimension AI test generation skills.",
+      "Architected a multi-portal API and hybrid cross-system workflow suite with bounded eventual-consistency polling, structured business-step traces, and deterministic LIFO resource cleanup.",
+      "Built and open-sourced QA CI Kit (qa-ci-kit) as a zero-dependency Single Source of Truth across repositories: unifying Gitleaks secret scanning, Allure 3 single-file reporting (auto-detected DEV/QC environment badges, 5-category failure classification, atomic Report Hub with history trends), and per-portal Telegram notifications with @known-bug separation.",
       "Implemented a 2-layer DevSecOps secret-protection architecture: optional local pre-commit checks paired with a mandatory, version-inherited Gitleaks MR diff-scanning CI gate (--redact, .gitleaks.toml baseline) and static AST/source-hygiene guards.",
-      "Automated semantic-versioned GitLab NPM & Maven Package Registry publishing on annotated Git tags, path-scoped dynamic child pipelines running only modified portal/module folders, and unified Telegram CI/CD notifications."
+      "Optimized GitLab CI/CD and Mac Mini runner delivery: path-scoped dynamic child pipelines (fast @smoke gates on push, nightly full regressions, hash-based npm ci caching, parallel secret-scan/discover, auto-cancel redundant pipelines, self-healing report server watchdog) and semantic-versioned NPM & Maven Package Registry publishing."
     ],
-    tags: ["G-Connect & RAG QA", "MCP & Bug Triage Hub", "Gitleaks Security Gate", "Dynamic Monorepo CI/CD"],
+    tags: ["G-Connect & RAG QA", "QA CI Kit & Allure 3", "Gitleaks Security Gate", "Dynamic Monorepo CI/CD"],
     current: true,
   },
   {
@@ -112,6 +112,14 @@ export const projects = [
     tags: ["Java 17", "Appium 3", "Android / iOS", "TestNG / Cucumber", "Device Matrix"],
     tone: "quality",
     href: "https://github.com/vocongthanh247/appium-framework",
+  },
+  {
+    title: "QA CI Kit",
+    category: "DevSecOps & CI/CD",
+    description: "Zero-dependency shared CI/CD toolkit unifying Gitleaks secret scanning, Allure 3 single-file report publishing (auto-generated environment badges, 5-category failure taxonomy, atomic Report Hub), and per-portal Telegram notifications across GitLab CI and GitHub Actions.",
+    tags: ["Python · Bash", "Allure 3", "Gitleaks", "GitLab CI / GitHub Actions", "Telegram Bot"],
+    tone: "security",
+    href: "https://github.com/vocongthanh247/qa-ci-kit",
   },
 ] as const;
 
