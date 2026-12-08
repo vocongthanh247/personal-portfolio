@@ -174,7 +174,7 @@ html[lang="vi"] .hero h1 { font-size: clamp(44px, 5.8vw, 78px); letter-spacing: 
 .practice-profile-link.is-primary:hover, .practice-profile-link.is-primary:focus-visible { color: #fff; background: #085e5a; border-color: #085e5a; }
 .credentials-section { padding-top: 110px; }
 
-.project-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; align-items: start; }
+.project-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; align-items: stretch; }
 .credential-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; align-items: stretch; }
 .credential-card { grid-column: span 2; }
 .project-card, .credential-card { min-height: 320px; padding: 28px; display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--surface-soft); transition: transform .2s ease, border-color .2s ease; }
@@ -183,7 +183,7 @@ html[lang="vi"] .hero h1 { font-size: clamp(44px, 5.8vw, 78px); letter-spacing: 
 .project-card.security .project-topline span:last-child, .project-card.security > a,
 .credential-card.security .credential-topline span:last-child, .credential-card.security > a { color: var(--security); }
 .project-card:hover, .credential-card:hover { transform: translateY(-3px); border-color: #46535f; }
-.project-card { grid-column: span 2; }
+.project-card { grid-column: span 3; }
 .project-card h3, .credential-card h3 { margin-top: 28px; }
 .project-card .tag-list, .credential-card .tag-list { grid-column: auto; margin-top: auto; padding-top: 24px; align-items: center; }
 .project-card > a, .credential-card > a { margin-top: 22px; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line-soft); color: var(--quality); font-size: 13px; }
