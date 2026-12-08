@@ -95,7 +95,7 @@ export const projects = [
     description: "A Java 17 API testing foundation with interchangeable HTTP transports, structured step traces (Allure), bounded polling, JSON Schema contracts, SQL/MongoDB verification, and a reusable Gitleaks CI security gate.",
     tags: ["Java 17", "REST Assured / JDK HTTP", "TestNG · Allure", "JSON Schema", "SQL / MongoDB"],
     tone: "quality",
-    href: "https://github.com/vocongthanh-projects/api-framework",
+    href: "https://github.com/vocongthanh247/api-framework",
   },
   {
     title: "Playwright Framework",
@@ -103,7 +103,7 @@ export const projects = [
     description: "Independent Java Web, TypeScript Web, and Mobilewright TypeScript packages featuring narrative step wrappers, API seeding helpers, static consumer standards guards, and versioned CI secret-scanning templates.",
     tags: ["Java · TypeScript", "Playwright", "Mobilewright", "Android / iOS", "Standards Guard"],
     tone: "quality",
-    href: "https://github.com/vocongthanh-projects/playwright-framework",
+    href: "https://github.com/vocongthanh247/playwright-framework",
   },
   {
     title: "Appium Framework",
@@ -111,7 +111,7 @@ export const projects = [
     description: "A shared Java/Appium 3 framework for Android and iOS with structured screen step tracing, platform-aware locator sets, device-target matrices, lifecycle control, and reusable CI security gates.",
     tags: ["Java 17", "Appium 3", "Android / iOS", "TestNG / Cucumber", "Device Matrix"],
     tone: "quality",
-    href: "https://github.com/vocongthanh-projects/appium-framework",
+    href: "https://github.com/vocongthanh247/appium-framework",
   },
 ] as const;
 

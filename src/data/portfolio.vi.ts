@@ -95,7 +95,7 @@ export const projects = [
     description: "Nền tảng kiểm thử API Java 17 với HTTP transport linh hoạt, ghi vết bước nghiệp vụ (Allure), bounded polling, JSON Schema contract, kiểm chứng SQL/MongoDB và cổng chặn Gitleaks CI tái sử dụng.",
     tags: ["Java 17", "REST Assured / JDK HTTP", "TestNG · Allure", "JSON Schema", "SQL / MongoDB"],
     tone: "quality",
-    href: "https://github.com/vocongthanh-projects/api-framework",
+    href: "https://github.com/vocongthanh247/api-framework",
   },
   {
     title: "Playwright Framework",
@@ -103,7 +103,7 @@ export const projects = [
     description: "Ba gói độc lập gồm Playwright Java Web, TypeScript Web và Mobilewright TypeScript tích hợp step narrative, helper chuẩn bị dữ liệu API, bộ kiểm tra chuẩn code tĩnh và CI template quét secret theo version.",
     tags: ["Java · TypeScript", "Playwright", "Mobilewright", "Android / iOS", "Standards Guard"],
     tone: "quality",
-    href: "https://github.com/vocongthanh-projects/playwright-framework",
+    href: "https://github.com/vocongthanh247/playwright-framework",
   },
   {
     title: "Appium Framework",
@@ -111,7 +111,7 @@ export const projects = [
     description: "Framework Java/Appium 3 dùng chung cho Android và iOS với ghi vết bước thao tác màn hình, locator theo nền tảng, ma trận thiết bị, kiểm soát vòng đời và cổng bảo mật CI kế thừa theo tag.",
     tags: ["Java 17", "Appium 3", "Android / iOS", "TestNG / Cucumber", "Device Matrix"],
     tone: "quality",
-    href: "https://github.com/vocongthanh-projects/appium-framework",
+    href: "https://github.com/vocongthanh247/appium-framework",
   },
 ] as const;
 
