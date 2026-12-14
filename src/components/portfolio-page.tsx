@@ -10,7 +10,9 @@ type PortfolioPageProps = {
 
 export function PortfolioPage({ locale }: PortfolioPageProps) {
   const content = locale === "vi" ? vietnamese : english;
-  const { credentials, experience, practiceSignals, profile, projects, proofPoints, skills, ui } = content;
+  const { credentials, experience, profile, projects, proofPoints, skills, ui } = content;
+  const featuredCredential = credentials.find((c) => c.logo === "CPTS") ?? credentials[0];
+  const supportingCredentials = credentials.filter((c) => c.title !== featuredCredential.title);
   const pageUrl = locale === "vi" ? "https://vocongthanh.com/vi/" : "https://vocongthanh.com/";
   const structuredData = {
     "@context": "https://schema.org",
@@ -63,10 +65,10 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
           <div className="skills-panel">
             <div className="panel-topline"><span>{ui.techStackLabel}</span><span>$ ls stack/</span></div>
             <div className="skills-groups">
-              {(["language", "quality", "security", "delivery"] as const).map((group) => (
+              {(["language", "quality", "delivery"] as const).map((group) => (
                 <div className="skills-group" key={group}>
                   <p className="skills-group-label">
-                    {group === "language" ? ui.techGroupLanguage : group === "quality" ? ui.techGroupQuality : group === "security" ? ui.techGroupSecurity : ui.techGroupDelivery}
+                    {group === "language" ? ui.techGroupLanguage : group === "quality" ? ui.techGroupQuality : ui.techGroupDelivery}
                   </p>
                   <div className="skills-grid">
                     {skills.filter((skill) => skill.group === group).map((skill) => (
@@ -134,51 +136,80 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
           </div>
         </section>
 
-        <section className="section practice-section theme-light" id="practice">
-          <SectionHeading index="03" {...ui.sections.practice} />
-          <div className="practice-grid">
-            {practiceSignals.map((signal) => <article key={signal.title}><strong>{signal.value}</strong><h3>{signal.title}</h3><p>{signal.detail}</p></article>)}
-          </div>
-          <div className="practice-profile-links" aria-label={ui.practiceProfilesLabel}>
-            <a className="practice-profile-link is-primary" href={profile.htb} target="_blank" rel="noreferrer">{ui.htbProfileCta} <ExternalIcon /></a>
-            <a className="practice-profile-link" href={profile.tryhackme} target="_blank" rel="noreferrer">{ui.tryHackMeProfileCta} <ExternalIcon /></a>
-          </div>
-        </section>
-
         <section className="section theme-light credentials-section" id="credentials">
-          <SectionHeading index="04" {...ui.sections.credentials} />
-          <div className="credential-grid">
-            {credentials.map((credential, index) => {
-              const issuedYear = credential.issuedDate?.match(/\d{4}/)?.[0] ?? null;
-              return (
-                <article className={`credential-card ${credential.tone}`} key={credential.title}>
-                  {credential.logo ? (
-                    <div className="credential-badge"><img src={`/logos/${credential.logo}.png`} alt={`${credential.title} badge`} loading="lazy" /></div>
-                  ) : null}
-                  <div className="credential-topline"><span>{String(index + 1).padStart(2, "0")}</span><span>{credential.category}</span></div>
-                  <h3>{credential.title}</h3>
-                  <p>{credential.description}</p>
-                  <div className="tag-list">
+          <SectionHeading index="03" {...ui.sections.credentials} />
+
+          <article className="credential-featured">
+            <div className="credential-featured-top">
+              <span className="credential-featured-label">{ui.featuredCertLabel}</span>
+              <span className="credential-featured-status">{featuredCredential.status}</span>
+            </div>
+
+            <div className="credential-featured-body">
+              {featuredCredential.logo ? (
+                <div className="credential-featured-badge">
+                  <img src={`/logos/${featuredCredential.logo}.png`} alt={`${featuredCredential.title} badge`} loading="lazy" />
+                </div>
+              ) : null}
+              <div className="credential-featured-copy">
+                <h3>{featuredCredential.title}</h3>
+                <p>{featuredCredential.description}</p>
+                <div className="tag-list">
+                  {ui.featuredScopeTags.map((tag) => <span key={tag}>{tag}</span>)}
+                </div>
+              </div>
+            </div>
+
+            <div className="credential-featured-actions" aria-label={ui.practiceProfilesLabel}>
+              {featuredCredential.href ? (
+                <a className="practice-profile-link is-primary" href={featuredCredential.href} target="_blank" rel="noreferrer">
+                  {ui.credentialCta} <ExternalIcon />
+                </a>
+              ) : null}
+              <a className="practice-profile-link" href={profile.htb} target="_blank" rel="noreferrer">
+                {ui.htbProfileCta} <ExternalIcon />
+              </a>
+              <a className="practice-profile-link" href={profile.tryhackme} target="_blank" rel="noreferrer">
+                {ui.tryHackMeProfileCta} <ExternalIcon />
+              </a>
+            </div>
+          </article>
+
+          <div className="training-list-wrap">
+            <div className="training-list-head">
+              <span>{ui.supportingTrainingLabel}</span>
+              <span>{String(supportingCredentials.length).padStart(2, "0")}</span>
+            </div>
+            <ul className="training-list">
+              {supportingCredentials.map((credential, index) => (
+                <li className="training-row" key={credential.title}>
+                  <span className="training-index">{String(index + 1).padStart(2, "0")}</span>
+                  <div className="training-title">
+                    <strong>{credential.title}</strong>
                     <span>{credential.issuer}</span>
-                    <span>{credential.status}</span>
-                    {issuedYear ? <span>{issuedYear}</span> : null}
                   </div>
+                  <span className="training-category">{credential.category}</span>
                   {credential.href ? (
-                    <a href={credential.href} target="_blank" rel="noreferrer" aria-label={`${ui.credentialLabelPrefix} ${credential.title} ${ui.credentialLabelSuffix}`}>{ui.credentialCta} <ExternalIcon /></a>
+                    <a
+                      className="training-link"
+                      href={credential.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${ui.credentialLabelPrefix} ${credential.title} ${ui.credentialLabelSuffix}`}
+                    >
+                      {ui.credentialCta} <ExternalIcon />
+                    </a>
                   ) : (
-                    <div className="credential-anchor-meta">
-                      <span>{credential.status}</span>
-                      {credential.issuedDate ? <span>{credential.issuedDate}</span> : null}
-                    </div>
+                    <span className="training-date">{credential.issuedDate}</span>
                   )}
-                </article>
-              );
-            })}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
         <section className="contact-section" id="contact">
-          <p className="section-kicker"><span>05</span><span>{ui.contactEyebrow}</span></p>
+          <p className="section-kicker"><span>04</span><span>{ui.contactEyebrow}</span></p>
           <h2>{ui.contactTitle}</h2>
           <p>{ui.contactDescription}</p>
           <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
