@@ -16,7 +16,7 @@ export const profile = {
 export const proofPoints = [
   { value: "04", label: "Featured public repositories" },
   { value: "04", label: "Core stacks: API, Web, Mobilewright & Appium" },
-  { value: "01", label: "HTB penetration testing certification" },
+  { value: "02", label: "Flagship certifications: ISTQB CTFL & HTB CPTS" },
 ] as const;
 
 export const skills = [
@@ -126,6 +126,17 @@ export const practiceSignals = [
 ] as const;
 
 export const credentials = [
+  {
+    category: "Quality Engineering",
+    title: "ISTQB® Certified Tester Foundation Level (CTFL)",
+    issuer: "ISTQB® · Issued by Brightest",
+    status: "Verified",
+    description: "International software testing certification validating foundational test processes, test design techniques, risk-based prioritization, and defect management.",
+    issuedDate: null,
+    tone: "quality",
+    href: "https://www.credly.com/badges/72cd4398-3ef5-48ca-b6fb-0535ab9c7e24",
+    logo: "CTFL",
+  },
   {
     category: "Quality Engineering",
     title: "Software Testing",
@@ -240,10 +251,12 @@ export const ui = {
   metricsCommand: "$ metrics --summary",
   sections: {
     experience: { eyebrow: "Experience", title: "From manual QA to quality and security engineering.", description: "Key engineering outcomes across enterprise gateways, AI platforms, and shared automation infrastructure." },
-    credentials: { eyebrow: "Credentials", title: "Training and certifications, verified.", description: "HTB CPTS certification supported by focused training in testing, API security, and authentication." },
+    credentials: { eyebrow: "Credentials", title: "Training and certifications, verified.", description: "ISTQB CTFL and HTB CPTS sit at the center, backed by focused training in software testing, API security, and authentication." },
     projects: { eyebrow: "Open source", title: "Reusable automation foundations.", description: "Public repositories for API, browser, mobile automation, and shared DevSecOps CI/CD." },
   },
-  featuredCertLabel: "Featured Certification · Offensive Security",
+  featuredQualityLabel: "Featured · Quality Engineering",
+  featuredQualityTags: ["Test Design Techniques", "Test Process & Lifecycle", "Risk-Based Testing", "Functional & Non-Functional"],
+  featuredCertLabel: "Featured · Offensive Security",
   featuredScopeTags: ["Network & AD Pentesting", "Linux / Windows PrivEsc", "CWES Web & API Study", "AuthZ & Evidence Reporting"],
   supportingTrainingLabel: "Supporting Courses & Training",
   practiceProfilesLabel: "Practice profiles",

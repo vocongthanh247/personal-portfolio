@@ -11,8 +11,9 @@ type PortfolioPageProps = {
 export function PortfolioPage({ locale }: PortfolioPageProps) {
   const content = locale === "vi" ? vietnamese : english;
   const { credentials, experience, profile, projects, proofPoints, skills, ui } = content;
-  const featuredCredential = credentials.find((c) => c.logo === "CPTS") ?? credentials[0];
-  const supportingCredentials = credentials.filter((c) => c.title !== featuredCredential.title);
+  const featuredLogos = new Set(["CTFL", "CPTS"]);
+  const featuredCredentials = credentials.filter((c) => c.logo && featuredLogos.has(c.logo));
+  const supportingCredentials = credentials.filter((c) => !c.logo || !featuredLogos.has(c.logo));
   const pageUrl = locale === "vi" ? "https://vocongthanh.com/vi/" : "https://vocongthanh.com/";
   const structuredData = {
     "@context": "https://schema.org",
@@ -139,41 +140,56 @@ export function PortfolioPage({ locale }: PortfolioPageProps) {
         <section className="section theme-light credentials-section" id="credentials">
           <SectionHeading index="03" {...ui.sections.credentials} />
 
-          <article className="credential-featured">
-            <div className="credential-featured-top">
-              <span className="credential-featured-label">{ui.featuredCertLabel}</span>
-              <span className="credential-featured-status">{featuredCredential.status}</span>
-            </div>
+          <div className="credential-featured-grid">
+            {featuredCredentials.map((cred) => {
+              const isQuality = cred.tone === "quality";
+              const scopeTags = isQuality ? ui.featuredQualityTags : ui.featuredScopeTags;
+              return (
+                <article className={`credential-featured ${cred.tone}`} key={cred.title}>
+                  <div className="credential-featured-top">
+                    <span className="credential-featured-label">
+                      {isQuality ? ui.featuredQualityLabel : ui.featuredCertLabel}
+                    </span>
+                    <span className="credential-featured-status">{cred.status}</span>
+                  </div>
 
-            <div className="credential-featured-body">
-              {featuredCredential.logo ? (
-                <div className="credential-featured-badge">
-                  <img src={`/logos/${featuredCredential.logo}.png`} alt={`${featuredCredential.title} badge`} loading="lazy" />
-                </div>
-              ) : null}
-              <div className="credential-featured-copy">
-                <h3>{featuredCredential.title}</h3>
-                <p>{featuredCredential.description}</p>
-                <div className="tag-list">
-                  {ui.featuredScopeTags.map((tag) => <span key={tag}>{tag}</span>)}
-                </div>
-              </div>
-            </div>
+                  <div className="credential-featured-body">
+                    {cred.logo ? (
+                      <div className="credential-featured-badge">
+                        <img src={`/logos/${cred.logo}.png`} alt={`${cred.title} badge`} loading="lazy" />
+                      </div>
+                    ) : null}
+                    <div className="credential-featured-copy">
+                      <h3>{cred.title}</h3>
+                      <p className="credential-featured-issuer">{cred.issuer}</p>
+                      <p>{cred.description}</p>
+                      <div className="tag-list">
+                        {scopeTags.map((tag) => <span key={tag}>{tag}</span>)}
+                      </div>
+                    </div>
+                  </div>
 
-            <div className="credential-featured-actions" aria-label={ui.practiceProfilesLabel}>
-              {featuredCredential.href ? (
-                <a className="practice-profile-link is-primary" href={featuredCredential.href} target="_blank" rel="noreferrer">
-                  {ui.credentialCta} <ExternalIcon />
-                </a>
-              ) : null}
-              <a className="practice-profile-link" href={profile.htb} target="_blank" rel="noreferrer">
-                {ui.htbProfileCta} <ExternalIcon />
-              </a>
-              <a className="practice-profile-link" href={profile.tryhackme} target="_blank" rel="noreferrer">
-                {ui.tryHackMeProfileCta} <ExternalIcon />
-              </a>
-            </div>
-          </article>
+                  <div className="credential-featured-actions" aria-label={ui.practiceProfilesLabel}>
+                    {cred.href ? (
+                      <a className="practice-profile-link is-primary" href={cred.href} target="_blank" rel="noreferrer">
+                        {ui.credentialCta} <ExternalIcon />
+                      </a>
+                    ) : null}
+                    {!isQuality ? (
+                      <>
+                        <a className="practice-profile-link" href={profile.htb} target="_blank" rel="noreferrer">
+                          Hack The Box <ExternalIcon />
+                        </a>
+                        <a className="practice-profile-link" href={profile.tryhackme} target="_blank" rel="noreferrer">
+                          TryHackMe <ExternalIcon />
+                        </a>
+                      </>
+                    ) : null}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
 
           <div className="training-list-wrap">
             <div className="training-list-head">

@@ -16,7 +16,7 @@ export const profile = {
 export const proofPoints = [
   { value: "04", label: "Repository công khai tiêu biểu" },
   { value: "04", label: "Stack cốt lõi: API, Web, Mobilewright & Appium" },
-  { value: "01", label: "Chứng chỉ kiểm thử xâm nhập HTB" },
+  { value: "02", label: "Chứng chỉ trọng tâm: ISTQB CTFL & HTB CPTS" },
 ] as const;
 
 export const skills = [
@@ -126,6 +126,17 @@ export const practiceSignals = [
 ] as const;
 
 export const credentials = [
+  {
+    category: "Quality Engineering",
+    title: "ISTQB® Certified Tester Foundation Level (CTFL)",
+    issuer: "ISTQB® · Cấp bởi Brightest",
+    status: "Đã xác minh",
+    description: "Chứng chỉ kiểm thử phần mềm quốc tế xác nhận nền tảng quy trình kiểm thử, kỹ thuật thiết kế test case, ưu tiên theo rủi ro và quản lý lỗi chuẩn quốc tế.",
+    issuedDate: null,
+    tone: "quality",
+    href: "https://www.credly.com/badges/72cd4398-3ef5-48ca-b6fb-0535ab9c7e24",
+    logo: "CTFL",
+  },
   {
     category: "Quality Engineering",
     title: "Software Testing",
@@ -240,10 +251,12 @@ export const ui = {
   metricsCommand: "$ metrics --summary",
   sections: {
     experience: { eyebrow: "Kinh nghiệm", title: "Từ kiểm thử sản phẩm đến kỹ thuật chất lượng và bảo mật.", description: "Các kết quả kỹ thuật trọng tâm trên hệ thống gateway, nền tảng AI và hạ tầng automation dùng chung." },
-    credentials: { eyebrow: "Chứng nhận", title: "Đào tạo và chứng chỉ có thể xác minh.", description: "Chứng chỉ HTB CPTS cùng các khóa đào tạo nền tảng về kiểm thử, bảo mật API và xác thực." },
+    credentials: { eyebrow: "Chứng nhận", title: "Đào tạo và chứng chỉ có thể xác minh.", description: "ISTQB CTFL và HTB CPTS là hai chứng chỉ trọng tâm, kết hợp các khóa đào tạo về kiểm thử, bảo mật API và xác thực." },
     projects: { eyebrow: "Mã nguồn mở", title: "Nền tảng automation có thể tái sử dụng.", description: "Các repository công khai cho API, web, mobile automation và CI/CD chuẩn DevSecOps." },
   },
-  featuredCertLabel: "Chứng chỉ trọng tâm · Offensive Security",
+  featuredQualityLabel: "Trọng tâm · Quality Engineering",
+  featuredQualityTags: ["Kỹ thuật thiết kế Test", "Quy trình & Vòng đời Test", "Kiểm thử theo rủi ro", "Chức năng & Phi chức năng"],
+  featuredCertLabel: "Trọng tâm · Offensive Security",
   featuredScopeTags: ["Pentest Mạng & Active Directory", "Leo quyền Linux / Windows", "Nghiên cứu CWES Web & API", "Kiểm chứng AuthZ & Báo cáo"],
   supportingTrainingLabel: "Các khóa đào tạo bổ trợ",
   practiceProfilesLabel: "Hồ sơ thực hành",
