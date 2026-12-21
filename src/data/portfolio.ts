@@ -94,7 +94,7 @@ export const projects = [
     title: "Playwright Framework",
     category: "Quality Engineering",
     description: "Modular Java/TS Web and Mobilewright packages with step wrappers, API seeding, static standards guards, and versioned CI secret templates.",
-    tags: ["Java · TypeScript", "Playwright", "Mobilewright", "Android / iOS", "Standards Guard"],
+    tags: ["Java 21 · TypeScript", "Playwright", "Mobilewright", "Android / iOS", "Standards Guard"],
     tone: "quality",
     href: "https://github.com/vocongthanh247/playwright-framework",
   },
